@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Case File — AI Career Repositioning</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#16262B;
+  --ink-2:#223238;
+  --bone:#EFE9DC;
+  --bone-2:#E4DCC9;
+  --line: #C9BFA4;
+  --brass:#8C7A4B;
+  --amber:#B8762E;
+  --clay:#A2402E;
+  --moss:#4F6F52;
+  --text-dark:#1B2420;
+  --text-light:#EFE9DC;
+  --shadow: rgba(22,38,43,0.18);
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--text-light);
+  font-family:'Inter',sans-serif;
+  padding:0;
+}
+.dossier{
+  max-width:920px;
+  margin:0 auto;
+  background:var(--bone);
+  color:var(--text-dark);
+  min-height:100vh;
+}
+
+/* ---------- HEADER / COVER ---------- */
+.cover{
+  background:var(--ink);
+  color:var(--bone);
+  padding:28px 32px 22px;
+  border-bottom:6px solid var(--amber);
+  position:relative;
+}
+.cover-eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--brass);
+  opacity:0.9;
+}
+.cover h1{
+  font-family:'Source Serif 4',serif;
+  font-weight:700;
+  font-size:30px;
+  margin:6px 0 4px;
+  letter-spacing:0.01em;
+}
+.cover .sub{
+  font-family:'Source Serif 4',serif;
+  font-style:italic;
+  font-size:15px;
+  color:#C9C2AC;
+  margin-bottom:18px;
+}
+.stamp-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:6px;
+}
+.stamp{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  padding:8px 12px;
+  border:1.5px solid var(--brass);
+  border-radius:2px;
+  background:rgba(239,233,220,0.04);
+  min-width:140px;
+}
+.stamp .label{
+  display:block;
+  font-size:9px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin-bottom:3px;
+}
+.stamp .val{
+  font-size:15px;
+  font-weight:600;
+  color:var(--bone);
+}
+.stamp.risk{ border-color:var(--clay); }
+.stamp.risk .label{ color:#D98E7C; }
+.stamp.risk .val{ color:#E8B6A8; }
+
+/* ---------- RISK ANNEX ---------- */
+.risk-annex{
+  background:#3A1F1A;
+  border:1.5px dashed var(--clay);
+  margin:18px 32px 0;
+  padding:14px 16px;
+  border-radius:2px;
+}
+.risk-annex summary{
+  cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  color:#E8B6A8;
+}
+.risk-annex .item{
+  font-size:13px;
+  line-height:1.5;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid rgba(232,182,168,0.25);
+  color:#F0E4DD;
+}
+.risk-annex .item b{ color:#fff; }
+
+/* ---------- LOCK BAR ---------- */
+.lockbar{
+  background:var(--clay);
+  color:#fff;
+  padding:10px 16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+}
+.lockbar.unlocked{ background:var(--moss); }
+.lockbar input[type=password]{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  padding:5px 8px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  width:110px;
+}
+.lockbar button{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.04em;
+  background:var(--ink);
+  color:#fff;
+  border:none;
+  padding:6px 10px;
+  border-radius:2px;
+  cursor:pointer;
+}
+.lockbar .err{ color:#FFD9CC; font-style:italic; }
+.lockbar .relock{ background:transparent; border:1px solid #fff; }
+
+/* ---------- TABS ---------- */
+.tabs{
+  display:flex;
+  background:var(--bone-2);
+  border-bottom:2px solid var(--line);
+  overflow-x:auto;
+}
+.tab{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11.5px;
+  letter-spacing:0.04em;
+  padding:14px 16px;
+  cursor:pointer;
+  white-space:nowrap;
+  border-right:1px solid var(--line);
+  color:#5C5440;
+  position:relative;
+  user-select:none;
+}
+.tab .n{ color:var(--brass); margin-right:6px; }
+.tab.active{
+  background:var(--bone);
+  color:var(--ink);
+  font-weight:600;
+}
+.tab.active::after{
+  content:'';
+  position:absolute;
+  left:0; right:0; bottom:-2px;
+  height:2px;
+  background:var(--amber);
+}
+.tab .pct{
+  display:block;
+  font-size:10px;
+  color:var(--moss);
+  margin-top:2px;
+}
+
+/* ---------- PHASE BODY ---------- */
+.phase{ display:none; padding:24px 32px 40px; }
+.phase.active{ display:block; }
+.phase-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:10px;
+  margin-bottom:18px;
+}
+.phase-head h2{
+  font-family:'Source Serif 4',serif;
+  font-size:22px;
+  margin:0;
+}
+.phase-head .dates{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:var(--brass);
+}
+.progress-track{
+  height:6px;
+  background:var(--bone-2);
+  border:1px solid var(--line);
+  margin-bottom:22px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:var(--amber);
+  width:0%;
+  transition:width .25s;
+}
+
+.month{ margin-bottom:22px; }
+.month-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.08em;
+  color:var(--ink-2);
+  border-left:3px solid var(--amber);
+  padding-left:8px;
+  margin-bottom:8px;
+}
+.row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:7px 4px;
+  border-bottom:1px solid rgba(140,122,75,0.18);
+  font-size:14px;
+  line-height:1.4;
+}
+.row:hover{ background:rgba(184,118,46,0.06); }
+.row input[type=checkbox]{
+  margin-top:3px;
+  width:15px; height:15px;
+  accent-color: var(--moss);
+  flex-shrink:0;
+  cursor:pointer;
+}
+.row label{ flex:1; cursor:pointer; }
+.row.done label{ text-decoration:line-through; color:#7C7560; }
+.tag{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  padding:2px 6px;
+  border-radius:2px;
+  margin-left:6px;
+  white-space:nowrap;
+}
+.tag.fix{ background:#E8DCC3; color:var(--amber); border:1px solid var(--amber); }
+.tag.new{ background:#DCE8DD; color:var(--moss); border:1px solid var(--moss); }
+.tag.risk{ background:#F1D7CE; color:var(--clay); border:1px solid var(--clay); }
+.due{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:#6B6248;
+  white-space:nowrap;
+  margin-left:auto;
+  padding-left:8px;
+}
+
+.checkpoint{
+  background:var(--ink);
+  color:var(--bone);
+  padding:16px 18px;
+  margin-top:6px;
+  border-left:4px solid var(--amber);
+}
+.checkpoint .ctitle{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  color:var(--brass);
+  margin-bottom:8px;
+}
+.checkpoint ul{ margin:0; padding-left:18px; font-size:13px; line-height:1.6; }
+
+/* ---------- ANNEX (hard milestone guidance) ---------- */
+.annex{
+  margin-top:14px;
+  border:1px solid var(--brass);
+  background:#F7F2E4;
+}
+.annex summary{
+  cursor:pointer;
+  padding:10px 14px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.annex summary::before{
+  content:"ANNEX";
+  font-size:9px;
+  background:var(--brass);
+  color:#fff;
+  padding:2px 5px;
+  border-radius:2px;
+  letter-spacing:0.05em;
+}
+.annex .body{
+  padding:4px 16px 16px;
+  font-size:13.5px;
+  line-height:1.65;
+}
+.annex .body h4{
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:0.05em;
+  color:var(--clay);
+  margin:14px 0 4px;
+}
+.annex .body ol, .annex .body ul{ padding-left:20px; margin:6px 0; }
+.annex .body p{ margin:6px 0; }
+
+/* ---------- REFERENCE TAB ---------- */
+.refblock{
+  margin-bottom:16px;
+  border:1px solid var(--brass);
+  background:#F7F2E4;
+}
+.refblock summary{
+  cursor:pointer;
+  padding:12px 14px;
+  font-family:'Source Serif 4',serif;
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.refblock summary::before{
+  content:"REF";
+  font-size:9px;
+  font-family:'IBM Plex Mono',monospace;
+  background:var(--moss);
+  color:#fff;
+  padding:2px 5px;
+  border-radius:2px;
+  letter-spacing:0.05em;
+}
+.refblock .body{ padding:2px 16px 16px; font-size:13.5px; line-height:1.65; }
+.refblock .body h4{ font-size:12px; text-transform:uppercase; letter-spacing:0.05em; color:var(--clay); margin:14px 0 4px; }
+.refblock .body ol, .refblock .body ul{ padding-left:20px; margin:6px 0; }
+.refblock .body p{ margin:6px 0; }
+.refblock .body table{ width:100%; border-collapse:collapse; margin:8px 0; font-size:13px; }
+.refblock .body td, .refblock .body th{ border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+.refblock .body th{ background:var(--bone-2); font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; }
+.refblock .body a{ color:var(--ink); text-decoration:underline; }
+.refblock .body .script{
+  background:var(--bone-2);
+  border-left:3px solid var(--moss);
+  padding:8px 12px;
+  font-style:italic;
+  margin:8px 0;
+}
+.ref-intro{
+  font-family:'Source Serif 4',serif;
+  font-style:italic;
+  font-size:14px;
+  color:var(--ink-2);
+  margin-bottom:18px;
+  padding-bottom:14px;
+  border-bottom:2px solid var(--ink);
+}
+
+/* ---------- WEEKLY RHYTHM (always visible footer) ---------- */
+.rhythm{
+  background:var(--bone-2);
+  border-top:2px solid var(--ink);
+  padding:18px 32px 28px;
+}
+.rhythm h3{
+  font-family:'Source Serif 4',serif;
+  font-size:17px;
+  margin:0 0 10px;
+}
+.rgrid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;
+}
+.rcard{
+  background:var(--bone);
+  border:1px solid var(--line);
+  padding:10px 12px;
+}
+.rcard .day{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  text-transform:uppercase;
+  color:var(--brass);
+  letter-spacing:0.06em;
+}
+.rcard .what{ font-size:13px; margin-top:4px; line-height:1.4; }
+
+footer{
+  text-align:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:10px;
+  color:#7C7560;
+  padding:14px;
+  background:var(--bone-2);
+}
+
+@media(max-width:600px){
+  .cover, .phase, .rhythm{ padding-left:16px; padding-right:16px; }
+  .risk-annex{ margin-left:16px; margin-right:16px; }
+}
+</style>
+</head>
+<body>
+<div class="dossier">
+
+  <div class="cover">
+    <div class="cover-eyebrow">Case File · AI / Governance / Programme Repositioning</div>
+    <h1>Career Plan — Working File (v3)</h1>
+    <div class="sub">Working file, v2. Updated against your CV/LinkedIn edit recommendations and your latest questions. Tick as you go — state saves on this device. New: a Playbooks tab for the things you'll reference repeatedly, not just once.</div>
+    <div class="stamp-row" id="stampRow"></div>
+  </div>
+
+  <details class="risk-annex">
+    <summary>13 corrections applied so far — why the dates moved (v3 — PgMP removed, anonymised, password gate added)</summary>
+    <div class="item"><b>1. EU AI Act commentary moved Dec'26→Sept'26.</b> v7 scheduled the writing in Phase 3 (Dec-Feb) but justified it as "timely" for Aug 2026 enforcement in Section 8.3. Publishing 4-6 months late kills the rationale. Moved to Phase 2.</div>
+    <div class="item"><b>2. Governance memo moved Dec'26→Oct'26.</b> Same conflict — Section 8.3's own target was October. Aligned to Phase 2.</div>
+    <div class="item"><b>3. MAS publication clearance added as a gate, twice.</b> Three of four artefacts use MAS methodology/work product. Not in v7 at all. Added as a check before drafting (July'26) and before the open-finance paper (Dec'26), not as an afterthought when the draft is due.</div>
+    <div class="item"><b>4. PgMP dropped entirely — reversed back to your original decision.</b> You'd previously decided to drop PgMP from the near-term plan (the 48-month program-level eligibility bar). The CV/LinkedIn docs you uploaded reintroduced it (their Section 2.1/2.3) without flagging that this contradicted your earlier call, and the resulting "start it earlier" request got built into v2. Removed everywhere in v3 — if you revisit the CV/LinkedIn docs, disregard their PgMP entries too.</div>
+    <div class="item"><b>5. AIRI supplement hours treated as real, not "reallocated."</b> v7 claims 40hrs of extra reading comes from reallocating existing coursework hours — but Phase 1's 78hrs already consumes the full weekly budget. Marked as genuine additions; Phase 1 real load is ~7.1hrs/wk, not 6.0.</div>
+    <div class="item"><b>6. Coursera Plus adopted, but only for one course.</b> Of the 3 courses you asked about, only BSI's AI Governance & ISO 42001 Readiness specialization earns a place — it replaces the vague "self-study reading" line with a real credential. IBM AI Product Manager cert is redundant with your existing PM depth; IBM RAG and Agentic AI cert is advanced-engineer altitude (Python labs, build-your-own-RAG-pipeline), not PM altitude. Reforge stays as-is.</div>
+    <div class="item"><b>7. Hunt timeline shifted ~2 months earlier, Phase 4 into Phase 5.</b> Your last hunt took 8 months. The original plan only gave the formal-application stage about 5 months (Aug-Dec 2027) with zero buffer before MAS contract end. Warm signaling now starts April 2027, formal applications June 2027 — building in a buffer instead of running the clock to zero.</div>
+    <div class="item"><b>8. LinkedIn headline — flagged, not silently overridden.</b> You asked for "AI Product and Governance Leader." Your own LinkedIn audit doc explicitly warns against that exact claim right now (it asserts capability in two domains you don't yet lead in) and recommends a staged version instead. Tracker below uses the staged version by default — see Playbooks tab to use your version instead.</div>
+    <div class="item"><b>9. CV doc self-contradiction resolved.</b> Section 1.5 of your CV doc says the MAS FEAT/IMDA bullet "has been removed" and should only be added once the work is real. The edit checklist (item 7) then says to add it "Now." These contradict. Resolved in favour of Section 1.5's logic — gated to Dec 2026-Feb 2027 once the governance memo/AIRI artefact exists, not added now.</div>
+    <div class="item"><b>10. MAS's own newest AI risk material added to the reading list.</b> v7's governance reading list stopped at 2018-2023 FEAT/Veritas material. MAS published a Consultation Paper on AI Risk Management Guidelines on 13 Nov 2025, and Project MindForge published an AI Risk Management Toolkit/Operationalisation Handbook on 20 Mar 2026 — both inside your own institution, both absent from the original reading list. Added to July 2026 reading (links in Playbooks tab).</div>
+    <div class="item"><b>11. Anonymised for self-hosting — but not fully.</b> Removed your name, all named third parties (former colleagues' titles genericised, study contacts genericised), and your specific past employer names (now generic role descriptors). Did NOT remove "MAS," "SGFinDex," "FEAT," "Veritas" — those are too load-bearing to strip without gutting the document's substance. Be clear-eyed: "MAS" + your specific role description + SGFinDex/agentic-AI-assessment detail is still a fairly narrow combination. This is partial anonymisation, not full — see note at the end of this chat turn.</div>
+    <div class="item"><b>12. Storage mechanism switched from window.storage to localStorage.</b> The original file used window.storage, which only exists inside Claude.ai's artifact viewer — it would silently fail on a self-hosted page. Switched to localStorage, which works on any static host (same approach as your Bible reading plan on GitHub Pages) but is scoped per-browser, not per-device-account — clearing browser data wipes it.</div>
+    <div class="item"><b>13. Password gate added — read the caveat, not just the feature.</b> Checkboxes are now locked behind a code until entered. This stops casual clicking. It does not hide any content — the entire plan still renders in the page's HTML regardless of the password, and the code itself sits in plain JavaScript that anyone can read via "View Page Source" in seconds. Treat this as a speed bump, not a lock.</div>
+  </details>
+
+  <div id="lockBar"></div>
+  <div class="tabs" id="tabBar"></div>
+  <div id="phaseContainer"></div>
+
+  <div class="rhythm">
+    <h3>Standing weekly rhythm — the part you check daily</h3>
+    <div class="rgrid">
+      <div class="rcard"><div class="day">Sunday eve · 1.5h</div><div class="what">Draft Mon/Wed/Fri LinkedIn posts. Review week's course material.</div></div>
+      <div class="rcard"><div class="day">Tuesday eve · 1h</div><div class="what">Coursework or primary-document reading (Reforge / AIGP / NIST / EU Act).</div></div>
+      <div class="rcard"><div class="day">Thursday eve · 1h</div><div class="what">Artefact building, or comment on 3 target-employer posts + send 1 coffee-chat invite.</div></div>
+      <div class="rcard"><div class="day">Saturday AM · 2h</div><div class="what">Deep work block — long-form article, AIRI assessment, case study, or (Phase 4+) interview prep.</div></div>
+    </div>
+  </div>
+
+  <footer>Hour ceiling: treat 7hrs/wk as normal, 8hrs/wk as a ceiling for crunch weeks only (artefact-deadline months, interview-prep weeks). If 3 weeks running exceed 8, something gets cut — cut AIRI supplement reading first, AIGP/Reforge/LinkedIn last.</footer>
+</div>
+
+<script>
+const PHASES = [
+{
+  id:'p1', n:1, name:'Foundation', start:'2026-06-01', end:'2026-08-31',
+  months:[
+    {label:'June 2026', items:[
+      {t:'Complete "AI For Everyone" — Andrew Ng, DeepLearning.AI (6h)', due:'Jun 21'},
+      {t:'Start "Building Systems with the ChatGPT API" (4h)', due:'Jun 28'},
+      {t:'Update LinkedIn headline — staged version: "Product & Programme Leader │ Open Finance at MAS │ Pursuing AI Governance Certification (AIGP) │ FinTech" (see Playbooks tab for the conflict with your requested version)', due:'This week', tag:'risk'},
+      {t:'Rewrite LinkedIn About section using the 5-paragraph draft in your LinkedIn doc (intersection / proof points / MAS framing / credential pursuit / soft CTA)', due:'This week'},
+      {t:'Replace LinkedIn banner, fix custom URL, remove Services section entirely (Photo Booths/Home Networking), fix Top Skills (drop Mobile App Development)', due:'This week'},
+      {t:'Start 3x/week posting cadence (Mon/Wed/Fri) — see Playbooks tab for content pillars + first 8 weeks mapped out', due:'This week'},
+      {t:'Register IAPP account + download AIGP Body of Knowledge v2.1', due:'Jun 30'},
+      {t:'Enroll in Reforge: AI for Product Managers', due:'Jun 30'},
+      {t:'CV: fix MAS dates (Dec 2024-Dec 2027), PMP date (Nov 2025), rewrite career summary (3-paragraph version), split the consumer-app role into two roles', due:'Jun 30'},
+    ]},
+    {label:'July 2026', items:[
+      {t:'Re-engage your SME-financing study interview contacts — script + objective in Playbooks tab', due:'Jul 12'},
+      {t:'Supervised ML: Regression and Classification — weeks 1-3 only, audit track (12h)', due:'Jul 19'},
+      {t:'Reforge AI PM — work toward 40% complete', due:'ongoing'},
+      {t:'Start AISG: AI Ethics and Governance course', due:'Jul 7'},
+      {t:'Start AIGP study — target 30% of BoK covered', due:'ongoing'},
+      {t:'Read NIST AI RMF 1.0 primary document (3h) — link in Playbooks tab', due:'Jul 12'},
+      {t:'Read EU AI Act consolidated text — risk pyramid, Art. 9, Aug 2026 triggers (4h) — link in Playbooks tab', due:'Jul 19'},
+      {t:'Read MAS Veritas Toolkit 2.0 + white papers — budget 6-8h, not the 4h v7 estimated (link in Playbooks tab)', due:'Jul 26', tag:'fix'},
+      {t:'Read MAS Consultation Paper on AI Risk Management (Nov 2025) + Project MindForge Operationalisation Handbook (Mar 2026) — links in Playbooks tab', due:'Jul 26', tag:'new'},
+      {t:'Check MAS external-publication / outside-engagement clearance process before drafting anything FEAT/Veritas/SGFinDex-related', due:'Jul 31', tag:'risk'},
+      {t:'Join AISG community / events list — objective in Playbooks tab', due:'Jul 31'},
+    ]},
+    {label:'August 2026', items:[
+      {t:'CV v2.0 finalised — confirm whether to keep or cut your weakest, shortest govt-coordination role entry; confirm maritime-SaaS-role 3-product language; flag Blockchain Council for removal (not yet)', due:'Aug 16'},
+      {t:'Map 20 target people — objective + template in Playbooks tab', due:'Aug 23'},
+      {t:'Attend first AISG AI Governance Roundtable', due:'Aug'},
+      {t:'AIRI supplement block 1: AI Advisory docs, AI4E structure, AIAP/LADP/AIIP docs, 100E read (14h — real, not reallocated)', due:'Aug 31', tag:'fix'},
+    ]},
+  ],
+  checkpoint:[
+    'LinkedIn: 100+ followers, 15+ posts, 2 long-form articles live',
+    'IAPP AIGP: registered, ~30% of BoK covered',
+    'Reforge AI PM: ~40% complete',
+    'CV v2.0 done, Blockchain Council flagged (not yet removed)',
+    'MAS clearance question raised with HR/Legal — answer in hand before Phase 3 writing starts',
+    '20 target names mapped',
+  ],
+  annexes:[
+    {title:'AIGP exam — what "30% covered" actually means', body:`
+      <p>The BoK was restructured to <b>4 domains</b> as of v2.1 (Feb 2026). Don't study from anything referencing the old 7-domain structure.</p>
+      <h4>How to track 30%</h4>
+      <ol><li>Download the BoK PDF — it lists performance indicators per domain. Count total indicators.</li>
+      <li>"30% covered" = you can explain ~30% of those indicators out loud, unaided, not "read 30% of the pages."</li>
+      <li>Domains III and IV (practical governance through the AI lifecycle) carry the most exam weight — prioritize those first if time is tight, not domain I/II theory.</li></ol>
+      <h4>Registration timeline</h4>
+      <p>Account registration and BoK download: now (June 2026). Actual exam scheduling (via Pearson VUE) happens once you're ready to commit to a date — book it 6-8 weeks out once you hit ~70% readiness, targeting an October or November 2026 sit date.</p>
+      <h4>Cost to budget</h4>
+      <p>~USD 550 (IAPP member) to 799 (non-member) for the exam alone. Official on-demand training adds ~USD 995-1,500 if you want it — not required given your CS background and the self-study sources already in the plan.</p>`},
+  ]
+},
+{
+  id:'p2', n:2, name:'Credentials', start:'2026-09-01', end:'2026-11-30',
+  months:[
+    {label:'September 2026', items:[
+      {t:'Reforge AI PM — push toward completion', due:'ongoing'},
+      {t:'AIGP study continues', due:'ongoing'},
+      {t:'AISG course — target completion', due:'Sep 30'},
+      {t:'Draft + publish EU AI Act commentary (1,500 words) — moved here from Dec-Feb so it actually lands during enforcement; structure in Playbooks tab', due:'Sep 21', tag:'fix'},
+      {t:'1 long-form LinkedIn article this month — see content pillars in Playbooks tab', due:'Sep'},
+      {t:'Subscribe to Coursera Plus — use it only for the BSI AI Governance & ISO 42001 Readiness specialization (see v2 correction #6)', due:'Sep', tag:'fix'},
+    ]},
+    {label:'October 2026', items:[
+      {t:'Schedule + sit IAPP AIGP exam (book 6-8 weeks ahead via Pearson VUE)', due:'Oct'},
+      {t:'Reforge AI PM certificate earned — add to CV/LinkedIn', due:'Oct'},
+      {t:'AISG certificate earned — add to CV/LinkedIn', due:'Oct'},
+      {t:'AI Governance Assessment Memo — structure + guidance in Playbooks tab; only after clearance answer from July is confirmed', due:'Oct 19', tag:'fix'},
+      {t:'DeepLearning.AI: LLM App Development (8h) — this, not the IBM RAG/Agentic AI cert, is the right altitude for AI PM interview fluency', due:'Oct 26'},
+      {t:'1 long-form LinkedIn article this month', due:'Oct'},
+    ]},
+    {label:'November 2026', items:[
+      {t:'Singapore FinTech Festival 2026 — you said not keen to speak; see the full non-speaker playbook (it is a longer list than "attend and network")', due:'Nov', tag:'new'},
+      {t:'Attend 1 IBF AI in Financial Services seminar', due:'Nov'},
+      {t:'AIRI supplement block 2: Employee Acceptance (PROSCI/McKinsey), Discovery Workshop methodology, Data Quality (IBM/DAMA) — 18h, real not reallocated', due:'Nov 30', tag:'fix'},
+      {t:'Subscribe to Lenny\'s Newsletter — read weekly from here on (link in Playbooks tab)', due:'Nov 1'},
+      {t:'Remove Blockchain Council AI Expert from CV/LinkedIn now that AIGP is in hand', due:'Nov 30'},
+    ]},
+  ],
+  checkpoint:[
+    'IAPP AIGP: certified',
+    'AISG AI Ethics and Governance: certified',
+    'Reforge AI PM: complete',
+    'EU AI Act commentary: published (on time, not late)',
+    'Governance memo: published',
+    'LinkedIn: 200+ followers, 5+ long-form articles',
+    'SFF 2026 attended, 10+ new connections, content harvested for 1-2 posts',
+    'CV updated with 3 new credentials, Blockchain Council removed',
+  ],
+  annexes:[
+    {title:'Coursera Plus — what to actually take (and what to skip)', body:`
+      <p>You asked about 3 specific courses. Verdict on each:</p>
+      <h4>IBM AI Product Manager Professional Certificate — skip</h4>
+      <p>Beginner level, "no prior experience required," built for people launching a PM career from zero. With 12+ years of PM experience, the product-management half teaches you nothing, and the AI half is thin — prompt engineering basics and generic GenAI concepts (one badge description even lists GANs as a covered tool, which is dated for 2026 LLM-centric AI PM work). Reforge is deeper and practitioner-built for people exactly at your level; keep it.</p>
+      <h4>IBM RAG and Agentic AI Professional Certificate — skip, or stretch-goal only</h4>
+      <p>This is an "Advanced" engineering certificate — Python proficiency required, hands-on Jupyter labs, a capstone where you build an actual agentic RAG pipeline. That's AI engineer altitude, not AI PM altitude. The plan's own framework lists MLOps depth as "Nice to Have," not "Must Have," for AI PM roles — you need enough to brief and evaluate engineers, not to be one. DeepLearning.AI's LLM App Development course (already in the plan, 8 hours) covers what an AI PM interview will actually probe. If you finish everything else early and want a genuine stretch credential, this is fine — just don't let it compete with Reforge/AIGP for hours.</p>
+      <h4>AI Governance & ISO 42001 Readiness for GRC, Audit & Legal Specialization (BSI) — adopt this one</h4>
+      <p>Built by BSI, a founding ISO member. Manager/GRC/legal level, no deep technical AI knowledge assumed — covers AI risk management, AI impact assessments, ISO/IEC 42001 structure, and ties to the EU AI Act. This is a direct, better replacement for the vague "self-study reading of ISO 42001 overview" line in Phase 3 — same rough time investment, but you get an actual shareable credential instead of a personal reading note.</p>
+      <h4>Net effect on your subscriptions</h4>
+      <p>Reforge (~USD 2,000/yr, keep) + Coursera Plus (~USD 199-399/yr depending on promo, used only for the BSI specialization) = 2 paid learning subscriptions, not 4. Don't add the other two IBM certs just because the subscription makes them "free" — your scarce resource is hours, not dollars.</p>`},
+  ]
+},
+{
+  id:'p3', n:3, name:'Applied Artefacts', start:'2026-12-01', end:'2027-02-28',
+  months:[
+    {label:'December 2026', items:[
+      {t:'Identify a pro-bono AIRI assessment target — objective + how-to in Playbooks tab', due:'Dec 7'},
+      {t:'Run the AIRI assessment — 12 dimensions, score, recommendations', due:'Dec 21'},
+      {t:'Start 2 coffee chats/month cadence — playbook in Playbooks tab applies to every coffee chat from here on', due:'ongoing'},
+      {t:'Raise the open-finance paper with MAS clearance contact now — what this means in Playbooks tab', due:'Dec 14', tag:'risk'},
+      {t:'Complete BSI AI Governance & ISO 42001 Readiness specialization (Coursera Plus) — replaces the original "self-study reading" line', due:'Dec', tag:'fix'},
+      {t:'Start drafting your 3-minute "leadership and AI vision" interview answer alongside the open finance paper — they share source material', due:'Dec'},
+    ]},
+    {label:'January 2027', items:[
+      {t:'Write up AIRI findings, anonymise, publish case study', due:'Jan 18'},
+      {t:'Begin drafting open finance and agentic AI position paper (SGFinDex-adjacent)', due:'Jan'},
+      {t:'2 coffee chats this month', due:'Jan'},
+    ]},
+    {label:'February 2027', items:[
+      {t:'Finish + publish open finance position paper (2,000 words)', due:'Feb 22'},
+      {t:'AIRI supplement block 3: ML Infrastructure + Data Infrastructure overview (AWS SageMaker or GCP Vertex Quickstart, 8h) — most deferrable of the 3 blocks if time is tight, since most FS targets already have this infra', due:'Feb 28', tag:'fix'},
+      {t:'1 long-form article this month (total 2 across the phase)', due:'Feb'},
+      {t:'2 coffee chats this month', due:'Feb'},
+    ]},
+  ],
+  checkpoint:[
+    'AIRI case study: published',
+    'Open finance / agentic AI paper: published',
+    'ISO 42001 specialization: certified (via Coursera Plus, not self-study)',
+    'LinkedIn: 600+ followers, 8+ long-form articles, all 4 artefacts in Featured',
+    '4+ warm relationships at target-employer level',
+  ],
+  annexes:[
+    {title:'AIRI pro-bono assessment — objective, and how to actually run one', body:`
+      <p><b>Objective first:</b> this is the proof-of-capability artefact. Anyone can describe the AIRI framework after reading about it; this is what demonstrates you can actually run the diagnostic on a live organisation — which is exactly what AI Programme Manager and AI governance advisory roles test for in interviews. The deliverable isn't the assessment itself, it's a published, anonymised case study plus an interview story you can tell in detail.</p>
+      <h4>Steps</h4>
+      <ol><li>Pick a company you can be candid with — ideally not a current MAS-regulated FI, to avoid a second clearance question on top of the publication one.</li>
+      <li>Run a structured 60-90 min discovery conversation with the founder/ops lead covering all 12 AIRI dimensions — Management Support, AI Literacy, AI Talent, Employee Acceptance, Experimentation Culture, Business Use Case, Data Quality, Reference Data, ML Infrastructure, Data Infrastructure, AI Governance, AI Risk Control.</li>
+      <li>Score each 1-5. Identify the 2-3 dimensions blocking AI Competent status (score 4.5+) — per the plan's own note, dimensions are synergistic, so name the binding constraint, not just the lowest score.</li>
+      <li>For each gap, map to a specific AISG programme (100E, AI4E, AIAP/LADP, Discovery Workshops) or external intervention — this is the actual deliverable, not the scoring exercise.</li>
+      <li>Anonymise company identity before publishing. Get the company's own sign-off to publish, in writing, even anonymised — protects both of you.</li></ol>`},
+    {title:'Open finance paper — what "raise with MAS clearance contact" actually means', body:`
+      <p><b>What this is about:</b> getting a yes/no/conditional answer from MAS HR, Legal, or your reporting line on whether you can publish original commentary referencing open finance, SGFinDex, and agentic AI themes under your own name while still employed — before you spend February's writing hours on something that might get blocked or need heavy redaction.</p>
+      <h4>How to actually do it</h4>
+      <ol><li>This doesn't need to be a formal written request on day one — ask informally first, through whatever channel is normal at MAS for "can I publish externally on X" questions, given your existing relationships.</li>
+      <li>Frame the question precisely: "Can I publish original commentary on open finance and agentic AI trends that doesn't disclose non-public MAS deliberations, under my own name?" Get the answer in writing if the process allows, so there's no ambiguity later.</li>
+      <li>If clearance requires a content review, build that round into the December-February window, not as a surprise in week 1 of February.</li>
+      <li>If clearance is denied or restricted: have a fallback ready — write the piece using only public SGFinDex materials and the public FEAT/Veritas toolkit, with no reference to internal MAS work product. Less differentiated, but doesn't put your current role at risk.</li></ol>
+      <h4>Why this is flagged twice (July and December)</h4>
+      <p>July is the early-warning ask — get a general policy answer before you've written anything. December is the specific ask — this exact piece, this exact framing, before you sink 10+ hours into a February draft.</p>`},
+    {title:'AIRI supplement block 3 — what it actually covers and why it is the most skippable', body:`
+      <p>This block is a light technical-literacy read, not implementation: a quickstart walkthrough of AWS SageMaker or GCP Vertex AI, covering cloud compute, data lakes, and MLOps tooling at a "what does this look like" level.</p>
+      <h4>What it's actually for</h4>
+      <p>Purely diagnostic. The goal is to recognise, in a real organisation, whether basic AI infrastructure exists (cloud compute, a data lake, some MLOps tooling) — not to build any of it yourself. If it's missing, your job is to say so and route the gap to AISG's AIAP/LADP talent programmes, not to fix it personally.</p>
+      <h4>Why it's the one to cut first if Feb 2027 gets tight</h4>
+      <p>The plan's own Financial Services Scope Adjustment note (Section 5.6 of v7) already says most banks and licensed FIs in Singapore already have this infrastructure in place — it's not where the FS-specific coverage gap actually is. If you're squeezed in February between the open finance paper and this block, drop this one before dropping anything else.</p>`},
+  ]
+},
+{
+  id:'p4', n:4, name:'Hunt Readiness', start:'2027-03-01', end:'2027-06-30',
+  months:[
+    {label:'March 2027', items:[
+      {t:'CV v3.0 full rewrite — all credentials, Publications section added', due:'Mar 21'},
+    ]},
+    {label:'April 2027', items:[
+      {t:'LinkedIn full optimisation: Skills pinning, Featured section (4 artefacts), switch primary action to "Follow" once 300+ followers and consistent posting are established', due:'Apr 11'},
+      {t:'Build 15-role target shortlist with hiring-manager names — step-by-step guide in Playbooks tab', due:'Apr 18'},
+      {t:'Begin signaling availability via warm network — moved up from June 2027, since your last hunt took 8 months and the original plan only left 5-7 months of runway', due:'Apr 25', tag:'fix'},
+      {t:'Escalate coffee chats to 4/month', due:'ongoing'},
+    ]},
+    {label:'May 2027', items:[
+      {t:'Interview prep: full playbook in Playbooks tab covering all 5 interview types — start now, not as a last-minute scramble', due:'May 23'},
+      {t:'Register + brief 3+ specialist agencies — what this actually means in Playbooks tab', due:'May 9', tag:'fix'},
+      {t:'Begin first exploratory hiring conversations — moved up from June-July 2027', due:'May 30', tag:'fix'},
+      {t:'SFF 2027 speaking — optional, decide after SFF 2026; you don\'t have to commit now given your stated preference not to speak', due:'May'},
+    ]},
+    {label:'June 2027', items:[
+      {t:'Begin first formal applications to the top 5 of your 15-role shortlist — moved up from August 2027', due:'Jun 13', tag:'fix'},
+    ]},
+  ],
+  checkpoint:[
+    'CV v3.0: complete with Publications section',
+    'LinkedIn: 1,500+ followers, 4 artefacts Featured, primary action set to Follow',
+    'Network: 10+ warm relationships at hiring-manager level',
+    '15-role shortlist documented',
+    'Interview prep complete: case bank, STAR bank, governance scenario bank',
+    '3+ agencies registered and briefed',
+    'First exploratory conversations and first formal applications already underway — 2 months ahead of v7\'s original schedule',
+  ],
+  annexes:[
+    {title:'15-role target shortlist — step by step', body:`
+      <h4>Step 1 — Pull from what you already have</h4>
+      <p>Cross-reference your 20-person target map (built Aug 2026) against the target employer list (DBS, UOB, OCBC, StanChart, HSBC SG, GXS, GrabFinance, Funding Societies, GovTech, IMDA, MAS external, AISG, SNDGO, AWS, Google Cloud, Microsoft, Mastercard, Visa, Salesforce). For each employer, check LinkedIn Jobs and the company careers page for anything live in AI PM / AI Programme Manager / AI Governance.</p>
+      <h4>Step 2 — Fill the gaps with names, not just companies</h4>
+      <p>For employers with no open role, identify the most likely hiring manager by title (Head of AI / VP AI Products / Chief Responsible AI Officer / AI Governance Lead) — often someone already on your 20-person map. If not, that's a research task for this step, not a blocker.</p>
+      <h4>Step 3 — Log every entry the same way</h4>
+      <table><tr><th>Field</th><th>What to capture</th></tr>
+      <tr><td>Company + role + level</td><td>Specific enough to write a cover note without guessing</td></tr>
+      <tr><td>Hiring manager name</td><td>If known; otherwise best-guess title</td></tr>
+      <tr><td>Connection path</td><td>Warm intro available? Through whom?</td></tr>
+      <tr><td>Fit note</td><td>One line — why your specific portfolio (FEAT/Veritas memo, AIRI case study, open finance paper) matches this specific role</td></tr>
+      <tr><td>Status</td><td>Not started / warm conversation / applied / interviewing</td></tr></table>
+      <h4>Step 4 — Rank and prioritise</h4>
+      <p>Order by (a) warmth of connection, (b) genuine fit, (c) timing (open req beats speculative). Outreach to the top 5 starts immediately per the May 2027 schedule above — don't wait until all 15 are fully researched.</p>
+      <h4>Step 5 — Keep it alive</h4>
+      <p>Review monthly from April 2027 onward. Swap out roles that get filled or go cold; this is a living document, not a one-time exercise.</p>`},
+    {title:'Recruitment agencies — what "register and brief" actually means', body:`
+      <p>This is a secondary channel per the plan's own channel-priority table (Section 12.1) — warm referrals convert 3-5x better. The point of agencies is to catch roles outside your direct network and to get market-rate intelligence, not to be your primary route.</p>
+      <h4>What to actually do</h4>
+      <ol><li>Create a candidate profile with each of Robert Walters, Michael Page, Hays, and Spring Professional — their tech/digital practice, not generic.</li>
+      <li>Ask for (or wait to be assigned) a consultant who specifically covers AI/tech/digital transformation roles in Singapore, not a generalist.</li>
+      <li>Have an actual call, not just a profile upload. Explain your 3-domain positioning explicitly — AI Product + AI Programme + AI Governance, financial services domain — so they don't default-bucket you as a generic "digital transformation" candidate, which is the most common failure mode with agency relationships.</li>
+      <li>Share your CV v3.0 and 2-3 of your published artefacts so they have something concrete to pitch with, not just a job title.</li></ol>`},
+  ]
+},
+{
+  id:'p5', n:5, name:'Active Hunt', start:'2027-07-01', end:'2027-12-31',
+  months:[
+    {label:'July – August 2027', items:[
+      {t:'Full formal applications across the remaining 15-role shortlist, referral-supported first', due:'Aug 31'},
+      {t:'First-round interviews — case studies, governance scenarios, leadership vision', due:'Aug 31'},
+      {t:'Target: 8-12 active applications, first-round interviews underway', due:'Aug 31'},
+    ]},
+    {label:'September 2027', items:[
+      {t:'Second-round interviews', due:'Sep 30'},
+      {t:'Target: 3-5 final-round processes active', due:'Sep 30'},
+    ]},
+    {label:'October 2027', items:[
+      {t:'Final rounds, reference checks, offer negotiation', due:'Oct 31'},
+      {t:'Target: at least one offer in active negotiation', due:'Oct 31'},
+    ]},
+    {label:'November 2027', items:[
+      {t:'Offer accepted, start date agreed for Jan 2028 or earlier', due:'Nov 30'},
+      {t:'This leaves December as a genuine buffer month, not a deadline — built in specifically because your last hunt ran 8 months and the original plan had none', due:'Nov 30', tag:'fix'},
+    ]},
+    {label:'December 2027', items:[
+      {t:'Notice period and handover at MAS, secure internal reference', due:'Dec 31'},
+      {t:'Buffer time if November ran long — this month is slack, not a hard deadline', due:'Dec 31'},
+    ]},
+  ],
+  checkpoint:[
+    'Offer accepted, start date confirmed — with a buffer month still in hand',
+    'MAS handover clean, strong reference secured',
+    'Plan is robust to a 3-month MAS contract extension if scope/title genuinely expands — otherwise hold the Dec 2027 exit',
+  ],
+  annexes:[]
+},
+];
+
+const REFERENCE_HTML = `
+<div class="ref-intro">The phase tabs are date-bound checklists. This tab is the opposite — things you'll reference repeatedly across the whole 18 months, not tick once and forget. Organised by your questions, not by phase.</div>
+
+<details class="refblock">
+<summary>LinkedIn headline — your version vs. the staged version</summary>
+<div class="body">
+<p>You asked for: <b>"AI Product and Governance Leader."</b></p>
+<p>Your own LinkedIn audit doc flags this exact phrase as a problem — it claims leadership in two domains (AI product, AI governance) where the actual work hasn't happened yet. It recommends a staged sequence instead, tied to what's actually earned:</p>
+<table>
+<tr><th>When</th><th>Headline</th></tr>
+<tr><td>Now</td><td>Product &amp; Programme Leader │ Open Finance at MAS │ Pursuing AI Governance Certification (AIGP) │ FinTech</td></tr>
+<tr><td>After AISG + AIGP (~Nov 2026)</td><td>Product &amp; Programme Leader │ AI Governance (AIGP) │ Open Finance and Agentic AI │ FinTech</td></tr>
+<tr><td>After Reforge (~Nov 2026)</td><td>AI Product &amp; Programme Leader │ AI Governance (AIGP) │ Open Finance │ FinTech</td></tr>
+<tr><td>Active hunt (Jun 2027)</td><td>AI Product Manager │ AI Governance Lead │ Open Finance Strategy │ Ex-MAS │ Available for senior roles</td></tr>
+</table>
+<p>The tracker's Phase 1 default uses the staged version. If you still want "AI Product and Governance Leader" now, after seeing the tradeoff, that's a one-line edit on LinkedIn — your profile, your call. Just go in knowing what it claims.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>What to post 3x/week — content pillars + your first 8 weeks</summary>
+<div class="body">
+<p>Not posting regularly before now is normal — most senior people in your position aren't either. The fix is removing the blank-page problem, not finding inspiration each time.</p>
+<h4>4 content pillars (rotate across the week)</h4>
+<table>
+<tr><th>Pillar</th><th>Share</th><th>Example angle</th></tr>
+<tr><td>Open finance / SGFinDex (~30%)</td><td>What open finance means for SME lending; how consent-based data sharing works; SG vs. other markets</td><td>"Most people think open banking means 'banks share data.' Here's what's actually different about consent-based sharing."</td></tr>
+<tr><td>AI governance, learning in public (~30%)</td><td>What you're learning that week for AIGP; one framework function explained simply; reaction to a live development</td><td>"NIST AI RMF has 4 functions. Most teams only do the first two. Here's why that's a problem."</td></tr>
+<tr><td>Product craft (~25%)</td><td>A specific lesson retold from past roles for a senior audience</td><td>"We compressed a 10-month sales cycle to 3. Here's the one change that mattered."</td></tr>
+<tr><td>Personal / career journey (~15%)</td><td>Why you're pursuing this transition; what's genuinely hard about it; milestone posts</td><td>"Why a Deputy Director is going back to studying for an exam at 35+."</td></tr>
+</table>
+<h4>First 8 weeks — a starting skeleton (adjust topics weekly, keep the rhythm)</h4>
+<table>
+<tr><th>Week</th><th>Mon</th><th>Wed</th><th>Fri</th></tr>
+<tr><td>1</td><td>Personal: why you're building toward AI governance</td><td>Comment-only — engage on 5 target-list posts instead of posting</td><td>First open finance observation</td></tr>
+<tr><td>2</td><td>Governance: one NIST function, explained simply</td><td>Product craft: a past-role MVP-launch lesson</td><td>Open finance: how SGFinDex consent flows work</td></tr>
+<tr><td>3</td><td>Reaction to a live AI governance news item</td><td>Personal: what surprised you in week 1 of AIGP study</td><td>Product craft: a past-role 0-to-1 lesson</td></tr>
+<tr><td>4</td><td>Long-form article publish day</td><td>Comment-only / amplify the article</td><td>Open finance: a specific SME lending data point</td></tr>
+<tr><td>5</td><td>Governance: a second NIST function</td><td>Product craft: government product management lessons</td><td>Personal: credential progress update</td></tr>
+<tr><td>6</td><td>Reaction to a live development</td><td>Open finance: compare with another market's open banking</td><td>Product craft: a MAS stakeholder-management lesson</td></tr>
+<tr><td>7</td><td>EU AI Act Aug 2026 enforcement — ties to your Sept article</td><td>Personal: what's hardest about this transition</td><td>Open finance: agentic AI and consent — teaser for the position paper</td></tr>
+<tr><td>8</td><td>Long-form article #2 publish day</td><td>Comment-only / amplify</td><td>Review what performed, plan weeks 9-12</td></tr>
+</table>
+</div>
+</details>
+
+<details class="refblock">
+<summary>Coffee chats — the playbook that applies to every one of them</summary>
+<div class="body">
+<h4>How to ask</h4>
+<p class="script">"I'd love to learn more about [specific thing about their role/company] — would you have 20-30 minutes for a coffee or call sometime in the next couple weeks?"</p>
+<p>Never lead with "do you have any openings." That converts a learning conversation into a transactional one and burns the relationship's warmth early.</p>
+<h4>Phase 3 (Dec 2026 onward) — learning conversations</h4>
+<p>Goal is to learn and build trust, not to ask for anything. Share what you're building (credentials, artefacts) only if it comes up naturally. End every chat with: "Who else would you suggest I talk to?" — this is the multiplier move that turns one chat into a chain.</p>
+<h4>Phase 4-5 (Apr 2027 onward) — escalation</h4>
+<p>Once trust exists, it's fine to be direct: "I'm exploring a move in H2 2027 — would value your read on what's happening at [company]." Still framed as seeking their perspective, not asking for a referral outright. Let them offer one.</p>
+<h4>Prep per chat (10 minutes, every time)</h4>
+<ul><li>One specific thing you genuinely want to learn about their role or company — not a generic "tell me about yourself."</li>
+<li>One relevant insight or artefact of yours to mention if it comes up naturally — don't force it into the conversation.</li>
+<li>Follow up within 48 hours: a thank-you plus one concrete next step (an article link, an offer to make an intro, or simply "let's stay in touch").</li></ul>
+<h4>Always log it</h4>
+<p>Every chat updates your 20-person target list — notes, last touchpoint, next action. The list is worthless if it goes stale.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>Interview prep — the playbook for all 5 types</summary>
+<div class="body">
+<p>Build all of this starting Phase 3 (Dec 2026-Feb 2027), not as a Phase 4 scramble — most of the raw material comes directly from the artefacts you're already writing.</p>
+<h4>1. AI PM case study</h4>
+<p>Use the structure already in the plan: problem framing → AI use case → data requirements → model approach → eval metrics → governance considerations → success criteria → rollout. Practice 3 of these <i>out loud</i>, timed to 30-45 minutes. Do at least one live with a friend or mentor playing interviewer before June 2027 — silent rehearsal doesn't expose the gaps that talking out loud does.</p>
+<h4>2. AI governance scenario bank</h4>
+<p>Draft a written 1-page FEAT + NIST + EU-AI-Act-risk-tier walkthrough for each of: LLM customer service bot, credit scoring AI, fraud detection AI, HR recruitment AI. Writing these out is also raw material for LinkedIn posts and the governance memo — build them once, use them twice.</p>
+<h4>3. STAR examples (5 total)</h4>
+<p>Write each one out in full Situation/Task/Action/Result prose, not bullet fragments. Under interview pressure, vague memory — not lack of experience — is the actual failure mode. Use: SGFinDex governance review, the SME data-sharing ExCo delivery, the industry consultation programme, the agentic AI assessment, cross-department workgroup coordination.</p>
+<h4>4. Technical AI literacy</h4>
+<p>The bar is "can a non-engineer understand you in under 90 seconds," not textbook precision. Practice explaining RAG, model drift, bias, and precision/recall out loud to a non-technical friend, or record a voice memo and listen back.</p>
+<h4>5. Leadership and AI vision</h4>
+<p>Draft and structurally memorise (not word-for-word) a 3-minute answer to "where is AI going in financial services" / "how do you see open finance evolving with AI." Build this alongside the open finance position paper in Phase 3 — the paper is the source material.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>Singapore FinTech Festival — the non-speaker playbook</summary>
+<div class="body">
+<p>Not speaking doesn't mean passive attendance. Here's what actually moves the plan forward without a stage.</p>
+<h4>Before</h4>
+<ul><li>Scan the published agenda for governance/policy-track sessions on AI governance or open finance — pre-register for 2-3 specific ones.</li>
+<li>Check the exhibitor list for target employers (DBS, UOB, banks, GovTech, IMDA, AWS, Microsoft) and the AISG booth — plan a route.</li>
+<li>Check any published speaker list against your 20-person target map — note who you'd want to approach in person.</li></ul>
+<h4>During</h4>
+<ul><li>Attend 2-3 high-signal sessions and note one quotable insight from each — this is direct content for a LinkedIn post, not just personal learning.</li>
+<li>Work the exhibition floor with structured 5-10 minute conversations at target-employer booths. Ask about their AI/governance direction, not about jobs: <span class="script">"I work in MAS's FinTech and AI office, building toward AI governance and product roles — what's [company] doing on the AI governance side?"</span> Low-pressure, learning-conversation framing, consistent with the Phase 3 rule.</li>
+<li>Collect contacts (business cards / LinkedIn QR) and log them into your 20-person list immediately, while the context is still fresh — not after you get home.</li>
+<li>If there are AISG- or MAS-adjacent satellite events or receptions, go if you can get in.</li></ul>
+<h4>After (within 48 hours)</h4>
+<ul><li>Send LinkedIn connection requests to everyone you met, referencing the specific conversation.</li>
+<li>Publish one LinkedIn post synthesising 1-2 insights from sessions you attended — timely content, and visible proof of attendance to your network.</li>
+<li>Update your 20-person target list with new names and notes.</li>
+<li>If SFF speaking is a future goal, use this attendance to scope what a good submission looks like for next year — passive research, no commitment needed now.</li></ul>
+</div>
+</details>
+
+<details class="refblock">
+<summary>Re-engaging your SME-financing study contacts — why, and what to say</summary>
+<div class="body">
+<p><b>Why reach out at all, given the relationship started in a working context:</b> that's exactly the point. They've already seen your regulatory and policy credibility firsthand through the SME data-sharing study — you're not building trust from zero, you're converting an existing professional impression into a standing relationship, before you need anything from it. They also sit inside the exact ecosystem your target roles touch — SME-fintech/lending and credit-risk/data, closer to your target domain than a cold LinkedIn contact would ever be.</p>
+<h4>Objective</h4>
+<p>Not a job ask, not yet. The goal is to stay visible and exchange genuine insight, so that by the time you are job hunting in 2027, reaching out isn't a cold request — it's a continuation of an ongoing conversation.</p>
+<h4>What to actually say</h4>
+<p class="script">"Hi [name] — it's been a while since the SME data-sharing work. I've been spending more time on the AI governance side of fintech lately (currently working toward AIGP). Saw [something specific and recent about their company/role] — curious how that's shaping up on your end. Would be good to catch up sometime if you're up for it."</p>
+<p>Light touch, references the shared history, asks about their world rather than yours, no agenda. If they respond, let the conversation go where it goes — don't steer it toward your career plan unless they ask.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>AISG community / events — what you're actually trying to get out of it</summary>
+<div class="body">
+<p>Two distinct objectives, not one:</p>
+<ol><li><b>Credibility for the AIRI/governance positioning.</b> AISG runs the actual programmes (100E, AIAP, LADP, AI4E) the plan wants you to be able to diagnose-and-prescribe. Reading their documentation gets you familiarity; being in the room with people who run and attend these programmes gets you fluency — the difference shows up in interviews.</li>
+<li><b>Sourcing for your own artefacts and network.</b> This is your most direct route to finding the pro-bono AIRI assessment target company (Phase 3), and AISG works closely with banks and government bodies — meaning warm intros to target employers are more likely to surface here than through cold LinkedIn outreach.</li></ol>
+</div>
+</details>
+
+<details class="refblock">
+<summary>Mapping 20 target people — what this is actually for</summary>
+<div class="body">
+<p><b>Why a list at all:</b> the plan's own risk table notes a warm referral converts 3-5x better than a cold application in Singapore's senior market. This list isn't a cold-contact spreadsheet — it's a standing intelligence map you build months before you need anything from it, so that by 2027 you're not starting from zero.</p>
+<h4>What it feeds</h4>
+<ul><li>Your daily LinkedIn comment-engagement targets (comment substantively on these specific people's posts).</li>
+<li>Your coffee-chat queue from Phase 3 onward.</li>
+<li>The 15-role shortlist in Phase 4 — many hiring-manager names there will already be on this list.</li></ul>
+<h4>How to build it</h4>
+<table><tr><th>Column</th><th>Capture</th></tr>
+<tr><td>Name + title</td><td>Head of AI / VP AI Products / Chief Responsible AI Officer / AI Governance Lead, etc.</td></tr>
+<tr><td>Company</td><td>From the target employer list — DBS, UOB, GovTech, IMDA, AWS, Google Cloud, Microsoft, and others</td></tr>
+<tr><td>Connection path</td><td>Mutual contact, shared event, or currently cold</td></tr>
+<tr><td>Last touchpoint</td><td>Updated every time you interact — comment, chat, event</td></tr>
+<tr><td>Notes</td><td>Anything specific to reference next time</td></tr></table>
+</div>
+</details>
+
+<details class="refblock">
+<summary>EU AI Act commentary &amp; AI Governance Assessment Memo — what to actually write</summary>
+<div class="body">
+<h4>EU AI Act commentary (~1,500 words, Sept 2026)</h4>
+<p>Not a news summary of the Act — that's thin value and a copyright risk if it leans on other people's reporting. State a specific point of view: e.g. "most Singapore-based or Singapore-serving FIs are reading the EU AI Act as an EU-only law and underestimating Article 9's risk-management-system obligations for any EU-exposed operations." Cite 1-2 concrete obligations from the Act, then land on the specific implication for your Singapore readers. Original analysis, not aggregation.</p>
+<h4>AI Governance Assessment Memo (Oct 2026)</h4>
+<p>Pick one realistic FS AI use case — credit scoring or fraud detection LLM — and it can be hypothetical, which keeps the MAS clearance question lower-stakes than the open finance paper (no need to cite real MAS deliberations). Walk through a FEAT (Fairness, Ethics, Accountability, Transparency) assessment of that use case, referencing the actual Veritas fairness-metrics methodology rather than just naming the principles, and end with a concrete recommendation. This is what demonstrates FEAT/Veritas applied, not just recited.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>Primary source links</summary>
+<div class="body">
+<table>
+<tr><th>Source</th><th>Link</th></tr>
+<tr><td>NIST AI RMF 1.0</td><td><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank">nist.gov/itl/ai-risk-management-framework</a></td></tr>
+<tr><td>EU AI Act — consolidated reference text</td><td><a href="https://artificialintelligenceact.eu/" target="_blank">artificialintelligenceact.eu</a> (official legal text: eur-lex.europa.eu)</td></tr>
+<tr><td>MAS Veritas Toolkit 2.0 (open-source)</td><td><a href="https://github.com/veritas-toolkit/" target="_blank">github.com/veritas-toolkit</a></td></tr>
+<tr><td>MAS FEAT Principles (2018)</td><td><a href="https://www.mas.gov.sg/publications/monographs-or-information-paper/2018/feat" target="_blank">mas.gov.sg — FEAT Principles</a></td></tr>
+<tr><td>MAS Consultation Paper on AI Risk Management Guidelines (13 Nov 2025)</td><td><a href="https://www.mas.gov.sg/publications/consultations/2025/consultation-paper-on-guidelines-on-artificial-intelligence-risk-management" target="_blank">mas.gov.sg consultation paper</a></td></tr>
+<tr><td>Project MindForge — AI Risk Management Toolkit / Operationalisation Handbook (20 Mar 2026)</td><td><a href="https://www.mas.gov.sg/news/media-releases/2026/mas-partners-industry-to-develop-ai-risk-management-toolkit-for-the-financial-sector" target="_blank">mas.gov.sg media release</a></td></tr>
+<tr><td>Lenny's Newsletter</td><td><a href="https://www.lennysnewsletter.com/" target="_blank">lennysnewsletter.com</a></td></tr>
+</table>
+<h4>Why subscribe to Lenny's specifically</h4>
+<p>It's the most-cited practitioner product-management publication globally, and it covers AI PM specifically — interviews with AI PMs at frontier labs and major tech companies, current vocabulary, real case examples you can cite in interviews and in your own LinkedIn posts. Cheap, weekly signal that you're current.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>AIRI supplement block 1 — what it actually is</summary>
+<div class="body">
+<p>Pure reading, no application yet (that comes in Phase 3 with the live AIRI assessment). The point is to be able to recognise, in a real organisation, four of the AIRI dimensions the original plan covered weakest — Management Support, AI Literacy, AI Talent, and Experimentation Culture — and to know which specific AISG programme to point that organisation toward. Reading AISG's own programme documentation (Discovery Workshops/AI Advisory, AI4E, AIAP/LADP/AIIP, 100E) is what builds that recognition; you're not implementing any of it yourself, just learning to diagnose and connect.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>AIRI supplement block 2 — what it actually is</summary>
+<div class="body">
+<p>This covers the "softer," people-and-data dimensions: Employee Acceptance (via a PROSCI/McKinsey-style read on AI adoption resistance), Discovery Workshop facilitation methodology, and Data Quality (via IBM/DAMA materials). The plan's own risk table elsewhere notes employee resistance is the most commonly underestimated AI programme failure mode — this block is what lets you credibly assess and prescribe for that, plus the data-quality prerequisite that most AI deployments quietly fail on. Combined with block 1, this is what makes your AIRI assessment (Phase 3) actually credible across people and data, not just frameworks.</p>
+</div>
+</details>
+
+<details class="refblock">
+<summary>CV / LinkedIn alignment — open items from your two docs</summary>
+<div class="body">
+<h4>Resolved</h4>
+<ul><li>MAS FEAT/IMDA third bullet: NOT added now, despite the checklist contradiction in the CV doc — gated to once the governance artefact is real (Dec 2026-Feb 2027).</li>
+<li>Consumer-app role split: two entries on both CV and LinkedIn for the two distinct titles you held there — confirm which bullets belong to which phase before finalising.</li>
+<li>PgMP: your CV doc's Section 2.1/2.3 still recommend adding it. Disregard those entries — you've confirmed you're not pursuing it.</li></ul>
+<h4>Still open — your call, not something I can resolve for you</h4>
+<ul><li>Your weakest, shortest govt-coordination role: keep (closes a visible ~9-month gap, matches CV) or cut (weakest content, sits between two stronger titles). Your LinkedIn doc recommends keeping it for CV/LinkedIn consistency.</li>
+<li>Maritime-SaaS-role data sources: name the actual third-party data vendor specifically, or keep it generic — a discretion choice, not a correctness one.</li>
+<li>Recommendations to request: a MAS supervisor/colleague (programme delivery focus), a manager from the maritime-SaaS role (MVP/conversion focus), a colleague from an earlier product role (0-to-1 focus), and later an AISG-community peer (current AI governance focus). Target 4-6 by June 2027 across at least 3 employers.</li></ul>
+</div>
+</details>
+`;
+
+let progress = {};
+const PASSCODE = '239188';
+let unlocked = false;
+
+function dayCount(d1,d2){ return Math.round((new Date(d2)-new Date(d1))/(1000*60*60*24)); }
+
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem('careerplan_progress');
+    progress = raw ? JSON.parse(raw) : {};
+  }catch(e){ progress = {}; }
+  try{
+    unlocked = localStorage.getItem('careerplan_unlocked') === 'true';
+  }catch(e){ unlocked = false; }
+}
+function saveProgress(){
+  try{ localStorage.setItem('careerplan_progress', JSON.stringify(progress)); }catch(e){}
+}
+function saveUnlocked(){
+  try{ localStorage.setItem('careerplan_unlocked', unlocked ? 'true' : 'false'); }catch(e){}
+}
+
+function itemId(pid, idx){ return pid+'-'+idx; }
+
+function currentPhaseIndex(){
+  const today = new Date();
+  for(let i=0;i<PHASES.length;i++){
+    if(today >= new Date(PHASES[i].start) && today <= new Date(PHASES[i].end)) return i;
+  }
+  if(today < new Date(PHASES[0].start)) return 0;
+  return PHASES.length-1;
+}
+
+function renderStamps(){
+  const today = new Date();
+  const cpIdx = currentPhaseIndex();
+  const phase = PHASES[cpIdx];
+  const daysLeft = dayCount(today, '2027-12-31');
+  const stampRow = document.getElementById('stampRow');
+  stampRow.innerHTML = `
+    <div class="stamp"><span class="label">Current Phase</span><span class="val">${phase.n} — ${phase.name}</span></div>
+    <div class="stamp"><span class="label">Today</span><span class="val">${today.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})}</span></div>
+    <div class="stamp"><span class="label">Days to MAS exit target</span><span class="val">${daysLeft}</span></div>
+    <div class="stamp risk"><span class="label">Corrections vs v7</span><span class="val">10 open</span></div>
+  `;
+}
+
+function flatItems(phase){
+  let out = [];
+  phase.months.forEach((m,mi)=>{
+    m.items.forEach((it,ii)=> out.push({key: mi+'-'+ii}));
+  });
+  return out;
+}
+
+function phaseCompletion(phase){
+  const items = flatItems(phase);
+  if(items.length===0) return 0;
+  let done = 0;
+  items.forEach(it=>{ if(progress[itemId(phase.id,it.key)]) done++; });
+  return Math.round(100*done/items.length);
+}
+
+function renderTabs(){
+  const bar = document.getElementById('tabBar');
+  bar.innerHTML='';
+  PHASES.forEach((p,i)=>{
+    const div = document.createElement('div');
+    div.className='tab'+(i===activeTab?' active':'');
+    div.innerHTML = `<span class="n">0${p.n}</span>${p.name}<span class="pct">${phaseCompletion(p)}% ticked</span>`;
+    div.onclick=()=>{ activeTab=i; renderTabs(); renderPhases(); };
+    bar.appendChild(div);
+  });
+  const refTab = document.createElement('div');
+  refTab.className='tab'+(activeTab==='ref'?' active':'');
+  refTab.innerHTML = `<span class="n">★</span>Playbooks<span class="pct">reference</span>`;
+  refTab.onclick=()=>{ activeTab='ref'; renderTabs(); renderPhases(); };
+  bar.appendChild(refTab);
+}
+
+function fmtDate(d){
+  return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+}
+
+function renderLockBar(){
+  const bar = document.getElementById('lockBar');
+  if(unlocked){
+    bar.className = 'lockbar unlocked';
+    bar.innerHTML = `🔓 Unlocked on this device — checkboxes are editable. <button class="relock" id="relockBtn">Lock again</button>`;
+    document.getElementById('relockBtn').onclick = ()=>{
+      unlocked = false; saveUnlocked(); renderLockBar(); renderPhases();
+    };
+  } else {
+    bar.className = 'lockbar';
+    bar.innerHTML = `🔒 Enter code to edit checklist <input type="password" id="lockInput" placeholder="code" inputmode="numeric"> <button id="unlockBtn">Unlock</button> <span class="err" id="lockErr"></span>`;
+    const tryUnlock = ()=>{
+      const val = document.getElementById('lockInput').value;
+      if(val === PASSCODE){
+        unlocked = true; saveUnlocked(); renderLockBar(); renderPhases();
+      } else {
+        document.getElementById('lockErr').textContent = 'Wrong code.';
+      }
+    };
+    document.getElementById('unlockBtn').onclick = tryUnlock;
+    document.getElementById('lockInput').addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
+  }
+}
+
+function renderPhases(){
+  const container = document.getElementById('phaseContainer');
+  container.innerHTML='';
+
+  if(activeTab==='ref'){
+    const div = document.createElement('div');
+    div.className='phase active';
+    div.innerHTML = REFERENCE_HTML;
+    container.appendChild(div);
+    return;
+  }
+
+  PHASES.forEach((p,i)=>{
+    const div = document.createElement('div');
+    div.className='phase'+(i===activeTab?' active':'');
+    let html = `<div class="phase-head"><h2>${p.n}. ${p.name}</h2><div class="dates">${fmtDate(p.start)} — ${fmtDate(p.end)}</div></div>`;
+    html += `<div class="progress-track"><div class="progress-fill" style="width:${phaseCompletion(p)}%"></div></div>`;
+    p.months.forEach((m,mi)=>{
+      html += `<div class="month"><div class="month-label">${m.label}</div>`;
+      m.items.forEach((it,ii)=>{
+        const id = itemId(p.id, mi+'-'+ii);
+        const checked = progress[id] ? 'checked' : '';
+        const doneClass = progress[id] ? ' done' : '';
+        const tagHtml = it.tag ? `<span class="tag ${it.tag}">${it.tag==='fix'?'fixed':it.tag==='new'?'added':'flag'}</span>` : '';
+        html += `<div class="row${doneClass}">
+          <input type="checkbox" id="${id}" ${checked} data-id="${id}">
+          <label for="${id}">${it.t}${tagHtml}</label>
+          <span class="due">${it.due}</span>
+        </div>`;
+      });
+      html += `</div>`;
+    });
+    html += `<div class="checkpoint"><div class="ctitle">Checkpoint — must hold by ${fmtDate(p.end)}</div><ul>`;
+    p.checkpoint.forEach(c=>{ html += `<li>${c}</li>`; });
+    html += `</ul></div>`;
+    if(p.annexes && p.annexes.length){
+      p.annexes.forEach(a=>{
+        html += `<details class="annex"><summary>${a.title}</summary><div class="body">${a.body}</div></details>`;
+      });
+    }
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+
+  container.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', (e)=>{
+      if(!unlocked){
+        e.target.checked = !e.target.checked;
+        renderLockBar();
+        document.getElementById('lockBar').scrollIntoView({behavior:'smooth', block:'center'});
+        const inp = document.getElementById('lockInput');
+        if(inp) inp.focus();
+        return;
+      }
+      const id = e.target.getAttribute('data-id');
+      progress[id] = e.target.checked;
+      saveProgress();
+      renderTabs();
+      renderPhases();
+    });
+  });
+}
+
+let activeTab = 0;
+
+(function init(){
+  loadProgress();
+  activeTab = currentPhaseIndex();
+  renderStamps();
+  renderLockBar();
+  renderTabs();
+  renderPhases();
+})();
+
+</script>
+</body>
+</html>
